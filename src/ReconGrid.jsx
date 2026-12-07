@@ -108,117 +108,117 @@ const BADGES = {
 };
 
 const MODULES = [
-  { id: 'identity', title: 'Identity & Account Recon', subtitle: 'Persoane, email, username, telefon', icon: User },
-  { id: 'breach', title: 'Breach, Stealer Logs & Threat Intel', subtitle: 'Scurgeri, infostealere, CTI', icon: ShieldAlert },
-  { id: 'infra', title: 'Infrastructure & Code Recon', subtitle: 'SIGINT, baze expuse, cod public', icon: Server },
-  { id: 'geoint', title: 'GEOINT & Tracking Fizic', subtitle: 'Sateliți, aviație, maritim, Wi-Fi', icon: Satellite },
-  { id: 'visual', title: 'Visual Forensics & Arhive', subtitle: 'Imagini, arhive web, manipulare', icon: Eye },
-  { id: 'finint', title: 'FININT & Blockchain', subtitle: 'Crypto tracing, firme, administratori', icon: Bitcoin },
-  { id: 'counter', title: 'Active Traps & Counter-OSINT', subtitle: 'Capcane și auditul propriei amprente', icon: Fingerprint },
-  { id: 'dorks', title: 'Google Dorks Generator', subtitle: 'Interogări avansate generate local', icon: Code2 },
+  { id: 'identity', title: 'Identity & Account Recon', subtitle: 'Află cine e în spatele unui email, nume de utilizator sau telefon', icon: User },
+  { id: 'breach', title: 'Breach, Stealer Logs & Threat Intel', subtitle: 'Verifică dacă date sau parole au fost furate și publicate', icon: ShieldAlert },
+  { id: 'infra', title: 'Infrastructure & Code Recon', subtitle: 'Ce servere, aparate și fișiere are un site expuse pe internet', icon: Server },
+  { id: 'geoint', title: 'GEOINT & Tracking Fizic', subtitle: 'Hărți, sateliți, avioane, nave și rețele Wi-Fi', icon: Satellite },
+  { id: 'visual', title: 'Visual Forensics & Arhive', subtitle: 'Poze (de unde vin, dacă sunt editate) și site-uri vechi', icon: Eye },
+  { id: 'finint', title: 'FININT & Blockchain', subtitle: 'Urmărește bani crypto și află informații despre firme', icon: Bitcoin },
+  { id: 'counter', title: 'Active Traps & Counter-OSINT', subtitle: 'Capcane pentru curioși și teste ca să vezi cât ești de expus tu', icon: Fingerprint },
+  { id: 'dorks', title: 'Google Dorks Generator', subtitle: 'Căutări Google gata făcute care găsesc fișiere ascunse', icon: Code2 },
 ];
 
 const TOOLS = [
   // 1. Identity & Account Recon
   {
     id: 'osintframework', module: 'identity', name: 'OSINT Framework', url: 'https://osintframework.com/', badge: 'PASSIVE',
-    description: 'Director arborescent complet cu surse OSINT clasificate pe tip de indicator.', accepts: [],
+    description: 'Un „cuprins” uriaș cu sute de site-uri de căutare, împărțite pe teme. Bun ca punct de plecare când nu știi unde să cauți.', accepts: [],
   },
   {
     id: 'epieos', module: 'identity', name: 'Epieos', url: 'https://epieos.com/', badge: 'PASSIVE',
-    description: 'Conturi Google, Skype și servicii legate de un email sau telefon, fără a alerta ținta.', accepts: ['email', 'phone'],
+    description: 'Scrii un email sau un telefon și afli ce conturi are persoana (Google, Skype etc.) și uneori numele sau poza. Persoana nu primește nicio notificare.', accepts: ['email', 'phone'],
   },
   {
     id: 'osintindustries', module: 'identity', name: 'OSINT Industries', url: 'https://www.osint.industries/', badge: 'ENTERPRISE',
-    description: 'Corelare în timp real pe zeci de platforme dintr-un singur email, telefon sau wallet.', accepts: ['email', 'phone', 'crypto', 'username'],
+    description: 'Scrii un email, un telefon sau un username și îți arată pe ce site-uri și aplicații există cont cu el. Varianta completă e cu plată.', accepts: ['email', 'phone', 'crypto', 'username'],
   },
   {
     id: 'whatsmyname', module: 'identity', name: 'WhatsMyName', url: 'https://whatsmyname.app/', badge: 'PASSIVE',
-    description: 'Enumerare username pe sute de platforme publice.', accepts: ['username'],
+    description: 'Scrii un nume de utilizator (ex. „andrei99”) și îți arată pe care din sute de site-uri există un cont cu exact acel nume.', accepts: ['username'],
     link: (t) => `https://whatsmyname.app/?q=${enc(t)}`,
   },
   {
     id: 'namechk', module: 'identity', name: 'Namechk', url: 'https://namechk.com/', badge: 'PASSIVE',
-    description: 'Verificare existență și disponibilitate username pe rețele sociale și domenii.', accepts: ['username'],
+    description: 'Verifică rapid dacă un nume de utilizator e deja folosit pe rețelele sociale cunoscute.', accepts: ['username'],
   },
   {
     id: 'truecaller', module: 'identity', name: 'Truecaller Web', url: 'https://www.truecaller.com/', badge: 'PASSIVE',
-    description: 'Identificarea titularului unui număr de telefon (necesită cont).', accepts: ['phone'],
+    description: 'Afli numele cui îi aparține un număr de telefon. Trebuie să fii logat cu un cont.', accepts: ['phone'],
   },
 
   // 2. Breach, Stealer Logs & Threat Intelligence
   {
     id: 'intelx', module: 'breach', name: 'Intelligence X', url: 'https://intelx.io/', badge: 'LEAK-INTEL',
-    description: 'Arhive istorice, scurgeri de date, paste-uri și documente neindexate.', accepts: ['email', 'domain', 'ip', 'phone', 'username', 'hash', 'crypto', 'name'],
+    description: 'Motor de căutare în date scurse de pe internet: baze de date furate, texte postate anonim, site-uri vechi. Vezi dacă un email sau un site a apărut în astfel de scurgeri.', accepts: ['email', 'domain', 'ip', 'phone', 'username', 'hash', 'crypto', 'name'],
     link: (t) => `https://intelx.io/?s=${enc(t)}`,
   },
   {
     id: 'hudsonrock', module: 'breach', name: 'Hudson Rock (Cavalier)', url: 'https://www.hudsonrock.com/threat-intelligence-cybercrime-tools', badge: 'LEAK-INTEL',
-    description: 'Expunere în baze Infostealer: credențiale și sesiuni compromise.', accepts: ['email', 'domain', 'username'],
+    description: 'Verifică dacă un email sau un site apare în date furate de viruși de pe calculatoare infectate (parole salvate în browser, sesiuni de logare).', accepts: ['email', 'domain', 'username'],
   },
   {
     id: 'hibp', module: 'breach', name: 'Have I Been Pwned', url: 'https://haveibeenpwned.com/', badge: 'LEAK-INTEL',
-    description: 'Verificarea prezenței unui email în breșele publice cunoscute.', accepts: ['email'],
+    description: 'Scrii emailul tău și afli în ce site-uri sparte de hackeri a apărut. Dacă apare, schimbă-ți parola acolo. Gratuit și sigur.', accepts: ['email'],
   },
   {
     id: 'dehashed', module: 'breach', name: 'DeHashed', url: 'https://dehashed.com/', badge: 'LEAK-INTEL',
-    description: 'Căutare avansată în baze de date scurse (necesită abonament).', accepts: ['email', 'domain', 'ip', 'phone', 'username', 'hash', 'name'],
+    description: 'Caută în baze de date furate după email, nume, telefon sau IP și arată ce informații au fost expuse. Rezultatele complete sunt cu plată.', accepts: ['email', 'domain', 'ip', 'phone', 'username', 'hash', 'name'],
     link: (t) => `https://dehashed.com/search?query=${enc(t)}`,
   },
   {
     id: 'opencti', module: 'breach', name: 'OpenCTI', url: 'https://www.opencti.io/', badge: 'ENTERPRISE',
-    description: 'Platformă open-source de Cyber Threat Intelligence și corelare de entități (self-hosted).', accepts: [],
+    description: 'Program profesional pentru echipe de securitate, în care strângi și legi informații despre atacuri. Îl instalezi pe serverul tău; nu e pentru uz zilnic.', accepts: [],
   },
   {
     id: 'sociallinks', module: 'breach', name: 'Social Links / ShadowDragon', url: 'https://sociallinks.io/', badge: 'ENTERPRISE',
-    description: 'Platforme enterprise de analiză grafică și corelare multi-sursă.', accepts: [],
+    description: 'Programe profesionale (cu plată) care desenează legăturile dintre persoane, conturi și firme. Folosite de companii și anchetatori.', accepts: [],
   },
 
   // 3. Infrastructure, Exposed DBs & Code Recon
   {
     id: 'shodan', module: 'infra', name: 'Shodan', url: 'https://www.shodan.io/', badge: 'PASSIVE',
-    description: 'Motor de căutare pentru dispozitive IoT, camere și servere expuse.', accepts: ['ip', 'domain', 'name'],
+    description: 'Un Google pentru aparate conectate la internet: camere video, routere, servere. Scrii un IP sau un site și vezi ce aparate și „uși” deschise are.', accepts: ['ip', 'domain', 'name'],
     link: (t, kind) => (kind === 'ip' ? `https://www.shodan.io/host/${enc(t)}` : `https://www.shodan.io/search?query=${enc(t)}`),
   },
   {
     id: 'censys', module: 'infra', name: 'Censys Search', url: 'https://search.censys.io/', badge: 'PASSIVE',
-    description: 'Analiză de certificate TLS și hosturi expuse.', accepts: ['ip', 'domain', 'name'],
+    description: 'Asemănător cu Shodan: arată ce servere și certificate de securitate are un site sau un IP.', accepts: ['ip', 'domain', 'name'],
     link: (t) => `https://search.censys.io/search?resource=hosts&q=${enc(t)}`,
   },
   {
     id: 'leakix', module: 'infra', name: 'leakIX', url: 'https://leakix.net/', badge: 'LEAK-INTEL',
-    description: 'Baze de date deschise (MongoDB, Elastic, S3) și servicii compromise.', accepts: ['ip', 'domain'],
+    description: 'Găsește servere și baze de date lăsate deschise din greșeală pe internet, pe care le poate vedea oricine.', accepts: ['ip', 'domain'],
     link: (t) => `https://leakix.net/search?q=${enc(t)}`,
   },
   {
     id: 'onyphe', module: 'infra', name: 'ONYPHE', url: 'https://search.onyphe.io/', badge: 'PASSIVE',
-    description: 'Motor de scanare și corelare a expunerii cibernetice.', accepts: ['ip', 'domain'],
+    description: 'Arată ce servicii are deschise pe internet un IP sau un site și dacă au probleme de securitate cunoscute.', accepts: ['ip', 'domain'],
   },
   {
     id: 'crtsh', module: 'infra', name: 'crt.sh', url: 'https://crt.sh/', badge: 'PASSIVE',
-    description: 'Descoperire subdomenii prin Certificate Transparency.', accepts: ['domain'],
+    description: 'Scrii un site și vezi toate „sub-site-urile” lui (ex. mail.site.ro, admin.site.ro), din certificatele de securitate publice.', accepts: ['domain'],
     link: (t) => `https://crt.sh/?q=${enc(`%.${t}`)}`,
   },
   {
     id: 'securitytrails', module: 'infra', name: 'SecurityTrails', url: 'https://securitytrails.com/', badge: 'PASSIVE',
-    description: 'Istoric DNS și IP-uri anterioare ale unui domeniu.', accepts: ['domain'],
+    description: 'Istoricul unui site: pe ce servere a stat de-a lungul timpului și cum s-au schimbat setările lui.', accepts: ['domain'],
     link: (t) => `https://securitytrails.com/domain/${enc(t)}/dns`,
   },
   {
     id: 'grepapp', module: 'infra', name: 'grep.app', url: 'https://grep.app/', badge: 'PASSIVE',
-    description: 'Căutare ultra-rapidă în depozite Git publice (chei și configurații uitate).', accepts: ['domain', 'email', 'username', 'ip', 'hash', 'name'],
+    description: 'Caută un text în milioane de proiecte de programare publice. Util ca să vezi dacă cineva a publicat din greșeală parole sau chei.', accepts: ['domain', 'email', 'username', 'ip', 'hash', 'name'],
     link: (t) => `https://grep.app/search?q=${enc(t)}`,
   },
   {
     id: 'sourcegraph', module: 'infra', name: 'Sourcegraph', url: 'https://sourcegraph.com/search', badge: 'PASSIVE',
-    description: 'Căutare avansată în cod sursă public.', accepts: ['domain', 'email', 'username', 'ip', 'hash', 'name'],
+    description: 'Tot căutare în cod public, cu opțiuni mai avansate decât grep.app.', accepts: ['domain', 'email', 'username', 'ip', 'hash', 'name'],
     link: (t) => `https://sourcegraph.com/search?q=${enc(t)}`,
   },
 
   // 4. GEOINT
   {
     id: 'adsbx', module: 'geoint', name: 'ADS-B Exchange', url: 'https://globe.adsbexchange.com/', badge: 'PASSIVE',
-    description: 'Trafic aerian nefiltrat, inclusiv aeronave private și guvernamentale.', accepts: ['coords'],
+    description: 'Hartă live cu avioanele din aer, inclusiv cele private sau guvernamentale pe care alte site-uri le ascund.', accepts: ['coords'],
     link: (t, kind) => {
       const c = kind === 'coords' ? parseCoords(t) : null;
       return c ? `https://globe.adsbexchange.com/?lat=${c.lat}&lon=${c.lon}&zoom=10` : null;
@@ -226,11 +226,11 @@ const TOOLS = [
   },
   {
     id: 'marinetraffic', module: 'geoint', name: 'MarineTraffic', url: 'https://www.marinetraffic.com/', badge: 'PASSIVE',
-    description: 'Monitorizarea navelor și iahturilor AIS în timp real.', accepts: ['coords', 'name'],
+    description: 'Hartă live cu navele și iahturile de pe mări: unde sunt, încotro merg, de unde vin.', accepts: ['coords', 'name'],
   },
   {
     id: 'eobrowser', module: 'geoint', name: 'Sentinel Hub EO Browser', url: 'https://apps.sentinel-hub.com/eo-browser/', badge: 'PASSIVE',
-    description: 'Imagini satelitare Sentinel / Landsat recente.', accepts: ['coords'],
+    description: 'Poze recente din satelit ale oricărui loc de pe Pământ. Poți compara cum arăta locul în date diferite.', accepts: ['coords'],
     link: (t, kind) => {
       const c = kind === 'coords' ? parseCoords(t) : null;
       return c ? `https://apps.sentinel-hub.com/eo-browser/?zoom=14&lat=${c.lat}&lng=${c.lon}` : null;
@@ -238,7 +238,7 @@ const TOOLS = [
   },
   {
     id: 'suncalc', module: 'geoint', name: 'SunCalc', url: 'https://www.suncalc.org/', badge: 'PASSIVE',
-    description: 'Ora exactă după unghiul și lungimea umbrelor (cronolocalizare).', accepts: ['coords'],
+    description: 'Arată unde e soarele la orice oră și în orice loc. După umbrele dintr-o poză poți ghici la ce oră a fost făcută.', accepts: ['coords'],
     link: (t, kind) => {
       const c = kind === 'coords' ? parseCoords(t) : null;
       return c ? `https://www.suncalc.org/#/${c.lat},${c.lon},17/null/null/null/null` : null;
@@ -246,69 +246,69 @@ const TOOLS = [
   },
   {
     id: 'wigle', module: 'geoint', name: 'WiGLE.net', url: 'https://wigle.net/', badge: 'PASSIVE',
-    description: 'Hartă globală cu rețele Wi-Fi (SSID / BSSID) și Bluetooth.', accepts: ['wifi', 'coords', 'name'],
+    description: 'Hartă cu rețelele Wi-Fi din lume. Scrii numele sau adresa unei rețele Wi-Fi și vezi unde a fost văzută.', accepts: ['wifi', 'coords', 'name'],
   },
   {
     id: 'geospy', module: 'geoint', name: 'GeoSpy', url: 'https://geospy.ai/', badge: 'ENTERPRISE',
-    description: 'Geolocalizare asistată de AI din imagini.', accepts: [],
+    description: 'Încarci o poză și inteligența artificială încearcă să ghicească unde a fost făcută.', accepts: [],
   },
 
   // 5. Visual Forensics & Web Archives
   {
     id: 'wayback', module: 'visual', name: 'Wayback Machine', url: 'https://web.archive.org/', badge: 'PASSIVE',
-    description: 'Versiuni istorice ale site-urilor, inclusiv pagini șterse.', accepts: ['domain'],
+    description: 'Arhiva internetului: vezi cum arăta un site acum luni sau ani, inclusiv pagini care între timp au fost șterse.', accepts: ['domain'],
     link: (t) => `https://web.archive.org/web/*/${t}*`,
   },
   {
     id: 'yandex', module: 'visual', name: 'Yandex Images', url: 'https://yandex.com/images/', badge: 'PASSIVE',
-    description: 'Căutare inversă a imaginilor și locațiilor.', accepts: ['name'],
+    description: 'Încarci o poză și găsește unde mai apare pe internet sau poze asemănătoare. Adesea mai bun decât Google la asta.', accepts: ['name'],
     link: (t, kind) => (kind === 'name' ? `https://yandex.com/images/search?text=${enc(t)}` : null),
   },
   {
     id: 'pimeyes', module: 'visual', name: 'PimEyes', url: 'https://pimeyes.com/', badge: 'ENTERPRISE',
-    description: 'Recunoaștere facială pe internetul public (încărcare manuală a imaginii).', accepts: [],
+    description: 'Încarci poza unei fețe și găsește alte poze cu aceeași persoană pe internet. Util ca să vezi unde apar pozele tale.', accepts: [],
   },
   {
     id: 'fotoforensics', module: 'visual', name: 'FotoForensics', url: 'https://fotoforensics.com/', badge: 'PASSIVE',
-    description: 'Analiză ELA și metadate pentru detectarea manipulării imaginilor.', accepts: [],
+    description: 'Încarci o poză și te ajută să vezi dacă a fost editată (Photoshop) sau dacă păstrează informații ascunse.', accepts: [],
   },
 
   // 6. FININT & Blockchain
   {
     id: 'arkham', module: 'finint', name: 'Arkham Intelligence', url: 'https://platform.arkhamintelligence.com/', badge: 'ENTERPRISE',
-    description: 'De-anonimizare și urmărire a entităților crypto.', accepts: ['crypto'],
+    description: 'Scrii adresa unui portofel crypto și vezi cui îi aparține (dacă se știe) și unde au mers banii.', accepts: ['crypto'],
     link: (t, kind) => (kind === 'crypto' ? `https://platform.arkhamintelligence.com/explorer/address/${enc(t)}` : null),
   },
   {
     id: 'breadcrumbs', module: 'finint', name: 'Breadcrumbs', url: 'https://www.breadcrumbs.app/', badge: 'PASSIVE',
-    description: 'Vizualizarea grafică a tranzacțiilor blockchain.', accepts: ['crypto'],
+    description: 'Desenează ca o hartă drumul banilor dintre portofele crypto, ca să urmărești ușor tranzacțiile.', accepts: ['crypto'],
   },
   {
     id: 'opencorporates', module: 'finint', name: 'OpenCorporates', url: 'https://opencorporates.com/', badge: 'PASSIVE',
-    description: 'Bază globală de firme, administratori și registre comerciale.', accepts: ['name', 'domain', 'username'],
+    description: 'Bază de date cu firme din toată lumea: cine sunt administratorii, unde sunt înregistrate, din ce an există.', accepts: ['name', 'domain', 'username'],
     link: (t) => `https://opencorporates.com/companies?q=${enc(t)}`,
   },
 
   // 7. Active Traps & Counter-OSINT
   {
     id: 'canarytokens', module: 'counter', name: 'Canary Tokens', url: 'https://canarytokens.org/generate', badge: 'ACTIVE-TRAP',
-    description: 'Link-uri, PDF-uri și pixeli capcană care te alertează când sunt accesați.', accepts: [],
+    description: 'Creezi un link sau un fișier „capcană”. Când îl deschide cineva, primești email cu ora și IP-ul lui. Util ca să afli cine îți umblă prin fișiere.', accepts: [],
   },
   {
     id: 'browserleaks', module: 'counter', name: 'BrowserLeaks', url: 'https://browserleaks.com/', badge: 'PASSIVE',
-    description: 'Auditul propriei amprente de browser (WebRTC, Canvas, fonturi).', accepts: [],
+    description: 'Testează browserul tău și îți arată ce informații dezvăluie site-urilor: IP-ul real, placa video, fonturile, locația.', accepts: [],
   },
   {
     id: 'coveryourtracks', module: 'counter', name: 'Cover Your Tracks (EFF)', url: 'https://coveryourtracks.eff.org/', badge: 'PASSIVE',
-    description: 'Testarea rezistenței browserului la tracking și fingerprinting.', accepts: [],
+    description: 'Test făcut de o organizație pentru drepturi digitale (EFF): îți spune cât de ușor poți fi urmărit pe internet și dacă browserul te protejează.', accepts: [],
   },
 ];
 
 const OPSEC_FILTERS = [
   { id: 'all', label: 'Toate' },
-  { id: 'PASSIVE', label: '100% Pasiv' },
-  { id: 'LEAK-INTEL', label: 'Leak & Stealer Index' },
-  { id: 'ENTERPRISE', label: 'Threat Intel Enterprise' },
+  { id: 'PASSIVE', label: 'Sigure (nu alertează pe nimeni)' },
+  { id: 'LEAK-INTEL', label: 'Date furate / scurgeri' },
+  { id: 'ENTERPRISE', label: 'Profesionale / cu plată' },
 ];
 
 /* ───────────────────────── Google dorks ───────────────────────── */
@@ -472,9 +472,9 @@ function ToolCard({ tool, target, kind, onCopy }) {
       <p className="mb-4 flex-1 text-sm leading-relaxed text-slate-400">{tool.description}</p>
       <div className="flex items-center justify-between gap-2">
         <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
-          {mode === 'deep' && <span className="text-[#10B981]">● deep-link</span>}
-          {mode === 'copy' && <span className="text-[#F59E0B]">● copy + open</span>}
-          {mode === 'open' && <span>● pagina oficială</span>}
+          {mode === 'deep' && <span className="text-[#10B981]">● deschide direct rezultatul</span>}
+          {mode === 'copy' && <span className="text-[#F59E0B]">● copiază și deschide site-ul</span>}
+          {mode === 'open' && <span>● deschide site-ul</span>}
         </span>
         <a
           href={href}
@@ -798,7 +798,7 @@ export default function ReconGrid() {
                 <input
                   value={rawTarget}
                   onChange={(e) => setRawTarget(e.target.value)}
-                  placeholder="Universal Target Pivot · email, username, domeniu, IP, telefon, hash, wallet, coordonate, BSSID"
+                  placeholder="Scrie aici ce vrei să verifici: email, nume de utilizator, site, IP, telefon, portofel crypto, coordonate…"
                   spellCheck={false}
                   autoComplete="off"
                   autoCorrect="off"
@@ -864,11 +864,18 @@ export default function ReconGrid() {
               <div className="flex gap-3 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/[0.07] p-4">
                 <AlertTriangle className="mt-0.5 shrink-0 text-[#F59E0B]" size={18} />
                 <div className="flex-1 text-sm leading-relaxed text-slate-300">
-                  <span className="font-semibold text-[#F59E0B]">OPSEC Guardrail · </span>
-                  Deschide sursele <span className="font-mono text-[#F59E0B]">LEAK-INTEL</span> și{' '}
-                  <span className="font-mono text-[#EF4444]">ACTIVE-TRAP</span> doar prin VPN sau Tor Browser, dintr-un profil de browser
-                  separat. Nu descărca fișiere brute (dump-uri, arhive, executabile) în afara unei mașini virtuale izolate. Folosește aceste
-                  instrumente doar pe ținte pentru care ai un temei legal sau consimțământ.
+                  <span className="font-semibold text-[#F59E0B]">Pe scurt, cum folosești aplicația · </span>
+                  Scrie sus ce vrei să verifici (un email, un nume de utilizator, un site, un telefon) și apasă „Lansează” pe un card.
+                  Cel mai util e să-ți verifici <span className="text-slate-100">propriile date</span>, ca să vezi ce se găsește public despre tine.
+                  <span className="mt-2 block">
+                    <span className="font-mono text-[#10B981]">PASSIVE</span> = sigur, doar citește informații publice ·{' '}
+                    <span className="font-mono text-[#F59E0B]">LEAK-INTEL</span> = caută în date furate; folosește-l cu VPN ·{' '}
+                    <span className="font-mono text-[#A855F7]">ENTERPRISE</span> = profesional, de obicei cu plată ·{' '}
+                    <span className="font-mono text-[#EF4444]">ACTIVE-TRAP</span> = capcane care te anunță când cineva deschide ceva
+                  </span>
+                  <span className="mt-2 block text-slate-400">
+                    Nu descărca fișiere de pe site-urile cu date furate și caută doar persoane sau firme despre care ai voie (tu însuți, firma ta sau cu acordul lor).
+                  </span>
                 </div>
                 <button type="button" onClick={() => setBannerOpen(false)} className="self-start rounded p-1 text-slate-500 hover:text-slate-200" title="Ascunde">
                   <X size={16} />
